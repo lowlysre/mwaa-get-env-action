@@ -32,7 +32,7 @@ The tests use `node:test`, and Node 24 runs the TypeScript directly, so there is
 
 ## The dist directory
 
-The action runs from `dist/index.cjs`, so commit the rebuilt file with source changes. `npm run build` also regenerates `dist/THIRD_PARTY_LICENSES.txt` with [third-party-notices](https://www.npmjs.com/package/third-party-notices) (configured in `third-party-notices.config.json`) and fails when a production dependency has no license text. CI rebuilds `dist/` and fails when the committed copy is stale.
+The action runs from `dist/index.cjs`, so commit the rebuilt file with source changes. `npm run build` also regenerates `dist/THIRD_PARTY_LICENSES.txt` with [third-party-notices](https://www.npmjs.com/package/third-party-notices) (configured in `third-party-notices.config.json`) and fails when a production dependency has no license text. CI rebuilds `dist/`. When the committed copy is stale on a pull request from a branch in this repository, CI commits the rebuilt files to that branch; select **Approve workflows to run** on the pull request to check the new commit. Stale `dist/` on `main` or from a fork fails the build.
 
 ## Docs
 

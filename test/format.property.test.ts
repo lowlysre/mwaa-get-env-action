@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import fc from 'fast-check'
+import * as fc from 'fast-check'
 import { logStatus, summaryStatus, toneOf, toOutputs } from '../src/format.ts'
 
 const TONES = new Set(['ok', 'busy', 'warn', 'fail', 'idle'])
